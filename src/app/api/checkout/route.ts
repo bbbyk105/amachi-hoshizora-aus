@@ -112,9 +112,6 @@ export async function POST(request: NextRequest) {
             ? product.image.url
             : `${BASE_URL}${product.image.url}`;
           productData.images = [imageUrl];
-          console.log(`Including image: ${imageUrl}`);
-        } else {
-          console.log(`Skipping images for localhost development`);
         }
 
         return {

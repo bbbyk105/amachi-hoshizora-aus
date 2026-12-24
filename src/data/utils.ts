@@ -6,15 +6,6 @@ import { SORT_KEYS } from "./format";
 import * as jaData from "./locales/ja";
 import * as enData from "./locales/en";
 
-export {
-  formatPrice,
-  formatPriceWithVolume,
-  getVolume,
-  sortProductsBy,
-  SORT_KEYS,
-} from "./format";
-export type { SortKey } from "./format";
-
 // ロケール別データマップ（未対応の言語は日本語）
 const dataByLocale = {
   ja: jaData,
