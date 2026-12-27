@@ -13,7 +13,7 @@ test('ページにセキュリティヘッダーを付ける', async ({ app }) =
 });
 
 test('決済に失敗しても内部の文言を返さない', async ({ app }) => {
-  // テスト用のサーバーには Stripe の鍵を渡していないので、Stripe に接続する前に失敗する（e2e.config.ts）
+  // テスト用のサーバーでは、決済セッションの作成は必ず失敗する（tests/fake-stripe.mjs）
   const response = await fetch(new URL('/api/checkout', app.baseUrl), {
     method: 'POST',
     headers: { 'content-type': 'application/json' },

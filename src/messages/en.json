@@ -106,6 +106,10 @@
     "success": {
         "title": "Thank you for your order!",
         "message": "Your payment has been completed successfully. We will send you an order confirmation email.",
+        "pendingTitle": "We received your order",
+        "pendingMessage": "We’re waiting for your payment to be confirmed. You don’t need to pay again.",
+        "unconfirmedTitle": "We couldn’t confirm your payment",
+        "unconfirmedMessage": "Your payment may already have gone through, so please don’t pay again. Contact us and we’ll check it for you.",
         "orderDetails": "Order Details",
         "orderId": "Order ID",
         "paymentStatus": "Payment Status",
@@ -114,8 +118,6 @@
         "totalAmount": "Total Amount",
         "email": "Email Address",
         "loadingOrderInfo": "Loading order information...",
-        "orderInfoFailed": "Failed to fetch order information",
-        "sessionNotFound": "Session ID not found",
         "backToProducts": "Back to Products",
         "backToHome": "Back to Home",
         "additionalInfo": "If you have any questions, please feel free to contact us."
