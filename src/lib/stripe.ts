@@ -1,5 +1,6 @@
 // Stripe のサーバー用クライアント。秘密鍵を使うので Client から import されたらビルドで止める
 import "server-only";
+import { cache } from "react";
 import Stripe from "stripe";
 
 let client: Stripe | null = null;
@@ -19,21 +20,27 @@ export function getStripe(): Stripe {
 
 export interface CheckoutSessionSummary {
   id: string;
-  paymentStatus: string;
+  /** paid: 支払い済み / pending: 注文は済み、入金待ち / open: 支払いが済んでいない */
+  state: "paid" | "pending" | "open";
   amountTotal: number | null;
   currency: string | null;
   email: string | null;
 }
 
+function getState(session: Stripe.Checkout.Session): CheckoutSessionSummary["state"] {
+  if (session.payment_status === "paid") return "paid";
+  return session.status === "complete" ? "pending" : "open";
+}
+
 /** 決済完了ページ用に、必要な項目だけを取り出す。取得できなければ null */
-export async function getCheckoutSessionSummary(
+export const getCheckoutSessionSummary = cache(async function (
   sessionId: string,
 ): Promise<CheckoutSessionSummary | null> {
   try {
     const session = await getStripe().checkout.sessions.retrieve(sessionId);
     return {
       id: session.id,
-      paymentStatus: session.payment_status,
+      state: getState(session),
       amountTotal: session.amount_total,
       currency: session.currency,
       email: session.customer_details?.email ?? null,
@@ -42,4 +49,4 @@ export async function getCheckoutSessionSummary(
     console.error("Session retrieval error:", error);
     return null;
   }
-}
+});

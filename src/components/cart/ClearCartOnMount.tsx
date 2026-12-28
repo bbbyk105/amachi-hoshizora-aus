@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect } from "react";
+import { clearCartOnce } from "@/lib/cleared-checkouts";
 import { useCart } from "@/store/cart";
 
-// 決済完了ページを開いたらカートを空にする（表示は何もしない）
-export function ClearCartOnMount() {
+// 表示されたら、この決済で 1 回だけカートを空にする（表示は何もしない）。
+// 支払いを確認できたときだけ置く
+export function ClearCartOnMount({ sessionId }: { sessionId: string }) {
   const { clearCart } = useCart();
 
   useEffect(() => {
-    clearCart();
-  }, [clearCart]);
+    clearCartOnce(sessionId, clearCart);
+  }, [sessionId, clearCart]);
 
   return null;
 }

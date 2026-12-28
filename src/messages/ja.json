@@ -106,6 +106,10 @@
     "success": {
         "title": "ご注文ありがとうございます！",
         "message": "決済が正常に完了しました。注文確認メールをお送りいたします。",
+        "pendingTitle": "ご注文を受け付けました",
+        "pendingMessage": "ご入金の確認をお待ちしています。もう一度お支払いいただく必要はありません。",
+        "unconfirmedTitle": "お支払いを確認できませんでした",
+        "unconfirmedMessage": "お支払いが済んでいる場合がありますので、もう一度お支払いにならないでください。お手数ですが、下記までお問い合わせください。",
         "orderDetails": "注文詳細",
         "orderId": "注文ID",
         "paymentStatus": "支払い状況",
@@ -114,8 +118,6 @@
         "totalAmount": "合計金額",
         "email": "メールアドレス",
         "loadingOrderInfo": "注文情報を読み込み中...",
-        "orderInfoFailed": "注文情報の取得に失敗しました",
-        "sessionNotFound": "セッションIDが見つかりません",
         "backToProducts": "商品一覧に戻る",
         "backToHome": "ホームに戻る",
         "additionalInfo": "ご質問がございましたら、お気軽にお問い合わせください。"
